@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "869cae97017674af3255cf1a9130537c",
+    "content-hash": "5baecf807a57127c83c68ff87bbbf1f3",
     "packages": [
         {
             "name": "brick/math",
@@ -279,28 +279,31 @@
         },
         {
             "name": "google/cloud-vision",
-            "version": "v0.22.5",
+            "version": "v2.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/googleapis/google-cloud-php-vision.git",
-                "reference": "34c84962e346ce9bae33228aeb1c4cfd7a3b2a56"
+                "reference": "bd70baeda715133c0c8d4c1ea57ad0fb00278b57"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/googleapis/google-cloud-php-vision/zipball/34c84962e346ce9bae33228aeb1c4cfd7a3b2a56",
-                "reference": "34c84962e346ce9bae33228aeb1c4cfd7a3b2a56",
+                "url": "https://api.github.com/repos/googleapis/google-cloud-php-vision/zipball/bd70baeda715133c0c8d4c1ea57ad0fb00278b57",
+                "reference": "bd70baeda715133c0c8d4c1ea57ad0fb00278b57",
                 "shasum": ""
             },
             "require": {
-                "google/cloud-core": "^1.28",
-                "google/gax": "^1.0"
+                "google/cloud-core": "^1.57",
+                "google/gax": "^1.38.0",
+                "php": "^8.2"
             },
             "require-dev": {
                 "erusev/parsedown": "^1.6",
-                "google/cloud-storage": "^1.12",
-                "phpdocumentor/reflection": "^3.0",
-                "phpunit/phpunit": "^4.8|^5.0",
-                "squizlabs/php_codesniffer": "2.*"
+                "google/cloud-storage": "^2.0",
+                "phpdocumentor/reflection": "^5.3.3||^6.0",
+                "phpdocumentor/reflection-docblock": "^5.3.3||^6.0",
+                "phpspec/prophecy-phpunit": "^2.0",
+                "phpunit/phpunit": "^9.0",
+                "squizlabs/php_codesniffer": "3.*"
             },
             "suggest": {
                 "ext-grpc": "The gRPC extension enables use of the performant gRPC transport",
@@ -328,9 +331,10 @@
             ],
             "description": "Cloud Vision Client for PHP",
             "support": {
-                "source": "https://github.com/googleapis/google-cloud-php-vision/tree/v0.22.5"
+                "source": "https://github.com/googleapis/google-cloud-php-vision/tree/v2.4.0"
             },
-            "time": "2019-06-10T19:08:31+00:00"
+            "time": "2026-10-28T01:51:30+00:00",
+            "published-time": "2026-10-28T02:18:30+00:00"
         },
         {
             "name": "google/common-protos",
