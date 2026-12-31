@@ -1,0 +1,21 @@
+version: 2
+
+updates:
+  - package-ecosystem: "composer"
+    directory: "/public"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Amsterdam"
+    groups:
+      # Minor- en patch-updates samen in één PR; major-updates krijgen elk een eigen PR.
+      composer-minor-patch:
+        patterns:
+          - "*"
+        # 0.x-versie: ook een minor-update kan hier breaking zijn, dus apart houden.
+        exclude-patterns:
+          - "google/cloud-vision"
+        update-types:
+          - "minor"
+          - "patch"
