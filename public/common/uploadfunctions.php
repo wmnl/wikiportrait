@@ -3,6 +3,7 @@
 //@phpcs:disable PSR1.Files.SideEffects.FoundWithSymbols
 
 use Handlebars\Handlebars;
+use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\ImageManager;
 
 require_once ABSPATH . "/ml/web_entities.php";
@@ -173,10 +174,10 @@ function checkUpload()
         }
 
         if ($moved) {
-            $imageManager = new ImageManager(['driver' => 'gd']);
-            $thumb = $imageManager->make($imagepath);
-            $thumb->fit(300, 300);
-            $thumb->save($thumbpath);
+            $imageManager = new ImageManager(Driver::class, decodeAnimation: false);
+            $thumb = $imageManager->decodePath($imagepath);
+            $thumb->cover(300, 300);
+            $thumb->save($thumbpath, quality: 90);
 
             if (!$email_exists) {
                 DB::insert('contributors', [

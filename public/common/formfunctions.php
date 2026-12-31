@@ -1,5 +1,6 @@
 <?php
 
+use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\ImageManager;
 
 function getCommonsUploadLink($row)
@@ -168,8 +169,8 @@ function checkfile($file)
     } else {
         try {
             $filePath = normalizeImageFormat($file['tmp_name']);
-            $imageManager = new ImageManager(['driver' => 'gd']);
-            $imageManager->make($filePath);
+            $imageManager = new ImageManager(Driver::class, decodeAnimation: false);
+            $imageManager->decodePath($filePath);
             if ($filePath !== $file['tmp_name']) {
                 unlink($filePath);
             }
