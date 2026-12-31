@@ -1,7 +1,7 @@
 {
   "require": {
     "php": "^8.4",
-    "sergeytsalkov/meekrodb": "^2.3",
+    "sergeytsalkov/meekrodb": "^3.2",
     "ircmaxell/password-compat": "~1.0",
     "intervention/image": "~2.1",
     "xamin/handlebars.php": "^0.10.4",
