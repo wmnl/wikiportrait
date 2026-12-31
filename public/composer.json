@@ -6,7 +6,7 @@
     "intervention/image": "~4.4",
     "xamin/handlebars.php": "^0.10.4",
     "phpmailer/phpmailer": "^7",
-    "google/cloud-vision": "^0.22.5",
+    "google/cloud-vision": "^2.4.0",
     "guzzlehttp/psr7": "^2.12"
   },
   "config": {
