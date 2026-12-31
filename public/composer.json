@@ -8,7 +8,7 @@
     "phpmailer/phpmailer": "^7",
     "google/cloud-vision": "^0.22.5",
     "guzzlehttp/psr7": "^2.12",
-    "cweagans/composer-patches": "^1.7"
+    "cweagans/composer-patches": "^2.0"
   },
   "config": {
     "vendor-dir": "../private/vendor",
