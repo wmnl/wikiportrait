@@ -15,7 +15,7 @@ if (isset($_GET['id'])) {
 
 $row = DB::queryFirstRow('SELECT * FROM users WHERE id = %d', $_GET['id']);
 
-if (DB::count() == 0) {
+if (!$row) {
     echo t('user.not_found');
 } else {
     if (isset($_POST['postback'])) {

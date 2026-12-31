@@ -55,7 +55,7 @@ function detect_web($name)
 
     // store ML analysis
         $imagequery = DB::queryFirstRow('SELECT id FROM images WHERE filename = %s', $name);
-        if (DB::count() > 0) {
+        if ($imagequery) {
             $image_id = $imagequery['id'];
         }
 

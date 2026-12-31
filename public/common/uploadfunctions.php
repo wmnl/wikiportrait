@@ -50,8 +50,7 @@ function getFilename($title, $time, $file)
 function contributorEmailCheck($email)
 {
     $row = DB::queryFirstRow('SELECT email, verified FROM contributors WHERE email = %s', $email);
-    (DB::count() > 0) ? $check = [true, $row['verified']] : $check = [false, 0];
-    return $check;
+    return $row ? [true, $row['verified']] : [false, 0];
 }
 
 function sendLowResolutionMail($mail, $templateRenderer, $email, $name, $title, $width, $height)

@@ -70,7 +70,7 @@ function verify(string $id, string $hash, PHPMailer $mail, Handlebars $templateR
         $contribution['email']
     );
 
-    if ($validEmail == 0 || DB::count() == 0) {
+    if ($validEmail == 0 || empty($rows)) {
         throw new RuntimeException(t('admin_verify.cannot_approve'));
     }
 

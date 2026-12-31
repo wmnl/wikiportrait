@@ -44,7 +44,7 @@ function isSelectable(int $archive, ?string $verified): bool
 
         if (isset($_GET['personal'])) {
             $total_records = DB::queryFirstField(
-                'SELECT COUNT(*) FROM images WHERE archived = %d AND owner = \'%s\'',
+                'SELECT COUNT(*) FROM images WHERE archived = %d AND owner = %i',
                 $archive,
                 $_SESSION['user']
             );
@@ -132,7 +132,7 @@ function isSelectable(int $archive, ?string $verified): bool
                             . "filename, images.name as name, images.timestamp as timestamp, users.otrsname "
                             . "as otrsname, (SELECT MIN(c.verified) FROM contributors c WHERE c.email = images.email) "
                             . "as verified FROM images LEFT JOIN users ON users.id = owner WHERE archived = %d AND "
-                            . "owner = '%s' ORDER BY images.id DESC LIMIT %d, 25",
+                            . "owner = %i ORDER BY images.id DESC LIMIT %i, 25",
                         $archive,
                         $_SESSION['user'],
                         $start_from
@@ -143,7 +143,7 @@ function isSelectable(int $archive, ?string $verified): bool
                         . "users.otrsname as otrsname, "
                         . "(SELECT MIN(c.verified) FROM contributors c WHERE c.email = images.email) as verified "
                         . "FROM images LEFT JOIN users ON users.id = owner "
-                        . "WHERE archived = %d ORDER BY images.id DESC LIMIT %d, 25", $archive, $start_from);
+                        . "WHERE archived = %d ORDER BY images.id DESC LIMIT %i, 25", $archive, $start_from);
                 }
 
                 foreach ($results as $row) :
