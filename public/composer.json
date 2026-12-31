@@ -1,5 +1,6 @@
 {
   "require": {
+    "php": "^8.4",
     "sergeytsalkov/meekrodb": "^2.3",
     "ircmaxell/password-compat": "~1.0",
     "intervention/image": "~2.1",
@@ -11,6 +12,9 @@
   },
   "config": {
     "vendor-dir": "../private/vendor",
+    "platform": {
+      "php": "8.4.29"
+    },
     "allow-plugins": {
       "cweagans/composer-patches": true
     }
