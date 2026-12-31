@@ -6,7 +6,23 @@ putenv('GOOGLE_APPLICATION_CREDENTIALS=' . GOOGLE_CREDENTIALS);
 
 // $imgname = "dfs-1560015237.png";
 
+/**
+ * Runs the Google Vision analysis. A failed analysis is only logged, so it never breaks an upload or verification.
+ */
 function detect_web($name)
+{
+    try {
+        analyse_web($name);
+    } catch (
+        \Google\ApiCore\ApiException |
+        \Google\ApiCore\ValidationException |
+        \GuzzleHttp\Exception\GuzzleException $e
+    ) {
+        error_log("Google Vision failed for $name: " . $e->getMessage());
+    }
+}
+
+function analyse_web($name)
 {
 
     $path = ABSPATH . "/uploads/images/";
@@ -24,6 +40,14 @@ function detect_web($name)
         $similar_images = [];
         $partial_pages = [];
         $description = [];
+
+        // Google reports errors for a single image inside a successful response
+        if ($web === null) {
+            $error = $response->getError();
+            error_log("Google Vision gave no result for $name: " . ($error ? $error->getMessage() : 'empty response'));
+            $imageAnnotator->close();
+            return;
+        }
 
     // get labels:
         foreach ($web->getBestGuessLabels() as $label) {
