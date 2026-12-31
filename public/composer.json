@@ -3,7 +3,7 @@
     "php": "^8.4",
     "sergeytsalkov/meekrodb": "^3.2",
     "ircmaxell/password-compat": "~1.0",
-    "intervention/image": "~2.1",
+    "intervention/image": "~4.4",
     "xamin/handlebars.php": "^0.10.4",
     "phpmailer/phpmailer": "^7",
     "google/cloud-vision": "^0.22.5",
