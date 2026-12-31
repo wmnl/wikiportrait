@@ -23,7 +23,7 @@ function processVerification(string $key, string $email): string
         $email
     );
 
-    if ($validEmail == 0 || DB::count() == 0) {
+    if ($validEmail == 0 || empty($rows)) {
         return '<div class="box red">' . t('verify.not_found') . '</div>';
     }
 

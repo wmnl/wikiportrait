@@ -9,7 +9,7 @@ require_once 'common/header.php';
     else :
         $row = DB::queryFirstRow("SELECT * FROM images WHERE `key` = %s", $_GET['key']);
 
-        if (DB::count() == 0) :
+        if (!$row) :
             echo "<div class=\"box red\">" . t('track.not_found') . "</div>";
         else :
             ?>

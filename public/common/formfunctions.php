@@ -106,22 +106,16 @@ function agreeterms($parameter, $property)
 
 function checkusername($username)
 {
-    DB::query('SELECT * FROM users WHERE username = %s', $username);
-    if (DB::count() != 0) {
+    if (DB::queryFirstRow('SELECT id FROM users WHERE username = %s', $username)) {
         addvalidationerror(t('validation.username_taken'));
     }
 }
 
 function isDuplicateFile($file_hash)
 {
-    $query = DB::queryRaw('SELECT `key` from images ORDER BY id DESC');
-    if ($query->num_rows > 0) {
-        while ($files = $query->fetch_array(MYSQLI_NUM)) {
-            if (in_array($file_hash, $files)) {
-                addvalidationerror(t('error.duplicate'));
-                return true;
-            }
-        }
+    if (DB::queryFirstRow('SELECT id FROM images WHERE `key` = %s', $file_hash)) {
+        addvalidationerror(t('error.duplicate'));
+        return true;
     }
     return false;
 }
