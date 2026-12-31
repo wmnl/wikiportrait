@@ -1,6 +1,11 @@
 <?php
 
-use Google\Cloud\Vision\V1\ImageAnnotatorClient;
+use Google\Cloud\Vision\V1\AnnotateImageRequest;
+use Google\Cloud\Vision\V1\BatchAnnotateImagesRequest;
+use Google\Cloud\Vision\V1\Client\ImageAnnotatorClient;
+use Google\Cloud\Vision\V1\Feature;
+use Google\Cloud\Vision\V1\Feature\Type;
+use Google\Cloud\Vision\V1\Image;
 
 putenv('GOOGLE_APPLICATION_CREDENTIALS=' . GOOGLE_CREDENTIALS);
 
@@ -32,7 +37,11 @@ function analyse_web($name)
       // echo filesize($path . $name);
     } else {
         $imageAnnotator = new ImageAnnotatorClient();
-        $response = $imageAnnotator->webDetection($image);
+        $request = (new AnnotateImageRequest())
+            ->setImage((new Image())->setContent($image))
+            ->setFeatures([(new Feature())->setType(Type::WEB_DETECTION)]);
+        $batch = (new BatchAnnotateImagesRequest())->setRequests([$request]);
+        $response = $imageAnnotator->batchAnnotateImages($batch)->getResponses()[0];
         $web = $response->getWebDetection();
         $labels = [];
         $matching_pages = [];
